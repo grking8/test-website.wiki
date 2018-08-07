@@ -8,3 +8,4 @@
     - gitlab repo url
 - refactor common parts into own repo as much as possible (given circleCI doesn't support multiple repos using same `config.yml`
 - rename `get-nginx-config` to `create-nginx-config`
+- make Gitlab version of this repo
