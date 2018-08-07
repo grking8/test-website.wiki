@@ -32,3 +32,7 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 - make Gitlab version of this repo
 - make Kubernetes version of this repo (CircleCI and Gitlab)
 - use this repo in deployment of company website and personal homepage/blog
+- remove redundant github pages wikis
+- health checks
+- document github pages wiki creation
+- blog post on documentation (readme vs wiki vs readthedocs) and github pages wiki vs github repo wiki
