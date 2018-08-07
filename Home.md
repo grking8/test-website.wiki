@@ -30,3 +30,4 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 - refactor common parts into own repo as much as possible (given circleCI doesn't support multiple repos using same `config.yml`
 - rename `get-nginx-config` to `create-nginx-config`
 - make Gitlab version of this repo
+- make Kubernetes version of this repo (CircleCI and Gitlab)
