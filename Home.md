@@ -36,3 +36,4 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 - health checks
 - document github pages wiki creation
 - blog post on documentation (readme vs wiki vs readthedocs) and github pages wiki vs github repo wiki
+- bash linter?
