@@ -41,4 +41,4 @@ _acme-challenge.<domain-name>. 300 IN	TXT	<value>
    Your key file has been saved at:
    /path/to/certbot-dir/live/<domain-name>/privkey.pem
 ```
-where `fullchain.pem` is the SSL certificate file and `privkey.pem` is the SSL private key file
+where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL private key file
