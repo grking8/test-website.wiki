@@ -26,5 +26,7 @@ Press Enter to Continue
 ```
 - Go into the DNS configuration of your domain registrar
 - Create a new record:
-    - sdfsdf
+    - Type: `TXT`
+    - Name: `_acme-challenge`
+    - Value: `<value>`
 
