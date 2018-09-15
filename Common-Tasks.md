@@ -36,5 +36,9 @@ _acme-challenge.<domain-name>. 300 IN	TXT	<value>
 - Press `Enter`
 - If successful, you will see something like
 ```
-Congratulations! Your certificate and chain have been saved at...
+ - Congratulations! Your certificate and chain have been saved at:
+   /path/to/certbot-dir/live/<domain-name>/fullchain.pem
+   Your key file has been saved at:
+   /path/to/certbot-dir/live/<domain-name>/privkey.pem
 ```
+where `fullchain.pem` is the SSL certificate file and `privkey.pem` is the SSL private key file
