@@ -1,6 +1,6 @@
 ## Motivation
 
-Provide a "template" / "infrastructure as code" for deploying static websites to Google Cloud Compute Engine using CircleCI for continuous integration
+Provide a "template" / "infrastructure as code" for deploying HTTPS static websites to Google Cloud Compute Engine using CircleCI for continuous integration.
 
 Intended for static websites that involve a build step, e.g. Jekyll, scss
 
