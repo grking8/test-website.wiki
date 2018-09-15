@@ -17,8 +17,6 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 
 ## Todo
 
-- custom 403 pages
-- update deprecated nginx SSL commands `2018/08/06 18:51:59 [warn] 20#20: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/conf.d/default.conf:17`
 - refactor common parts into own repo as much as possible (given circleCI doesn't support multiple repos using same `config.yml`
 - make Gitlab version of this repo
 - make Kubernetes version of this repo (CircleCI and Gitlab)
