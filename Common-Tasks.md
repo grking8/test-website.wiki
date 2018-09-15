@@ -33,4 +33,8 @@ Press Enter to Continue
 ;; ANSWER SECTION:
 _acme-challenge.<domain-name>. 300 IN	TXT	<value>
 ```
-- Hit enter
+- Press `Enter`
+- If successful, you will see something like
+```
+Congratulations! Your certificate and chain have been saved at...
+```
