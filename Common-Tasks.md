@@ -11,6 +11,6 @@
 #### Steps
 
 - `cd` into directory where the certificates are to be output
-- Set the directory for `certbot` output, `export CERTBOT_DIR=<certbot-dir>`
+- Set the directory for `certbot` output `export CERTBOT_DIR=<certbot-dir>`
 - `certbot -d <domain-name> --manual --logs-dir $CERTBOT_DIR --config-dir $CERTBOT_DIR --work-dir $CERTBOT_DIR --preferred-challenges dns certonly`
 
