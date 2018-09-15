@@ -28,7 +28,7 @@ Press Enter to Continue
     - Type: `TXT`
     - Name: `_acme-challenge`
     - Value: `<value>`
-- Verify the record has been added `dig -t txt _acme-challenge.<domain-name>` (in the answer section, look for something like)
+- Verify the record has been added `dig -t txt _acme-challenge.<domain-name>` (in the answer section, look for something like the below)
 ```
 ;; ANSWER SECTION:
 _acme-challenge.<domain-name>. 300 IN	TXT	<value>
