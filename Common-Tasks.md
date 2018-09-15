@@ -5,5 +5,5 @@
 #### Prerequisites
 
 - `certbot` command line tool
-- `A domain `<domain-name>`, e.g. `example.com` with access to DNS settings configuration
+- A domain `<domain-name>`, e.g. `example.com` with access to DNS settings configuration
 
