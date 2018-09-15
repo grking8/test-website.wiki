@@ -42,3 +42,10 @@ _acme-challenge.<domain-name>. 300 IN	TXT	<value>
    /path/to/certbot-dir/live/<domain-name>/privkey.pem
 ```
 where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL private key file
+
+### B. Update certificates in CircleCI
+
+- `cd /path/to/certbot-dir/live/<domain-name>`
+- `cat fullchain.pem | base64 | tr -d '\n'`
+- Copy shell output
+- Go to https://circleci.com/gh/<gh-username>/<gh-repo>/edit#env-vars
