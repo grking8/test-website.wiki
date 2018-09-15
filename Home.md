@@ -17,16 +17,9 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 
 ## Todo
 
-- custom 404, 403 pages
+- custom 403 pages
 - update deprecated nginx SSL commands `2018/08/06 18:51:59 [warn] 20#20: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/conf.d/default.conf:17`
-- shorthand for `export`?
-- check if instance already exists, and handle case where it doesn't
-- make config vars:
-    - `gitlab.com`
-    - `default.conf`
-    - gitlab repo url
 - refactor common parts into own repo as much as possible (given circleCI doesn't support multiple repos using same `config.yml`
-- rename `get-nginx-config` to `create-nginx-config`
 - make Gitlab version of this repo
 - make Kubernetes version of this repo (CircleCI and Gitlab)
 - use this repo in deployment of company website and personal homepage/blog
