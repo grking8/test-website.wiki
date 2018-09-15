@@ -24,7 +24,7 @@ Before continuing, verify the record is deployed.
 -------------------------------------------------------------------------------
 Press Enter to Continue
 ```
-- Go into the DNS configuration of your domain registrar and create a new record:
+- Go into the DNS configuration of your domain registrar and create a new record
     - Type: `TXT`
     - Name: `_acme-challenge`
     - Value: `<value>`
