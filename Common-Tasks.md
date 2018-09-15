@@ -1,6 +1,6 @@
 ## Renew SSL certificates
 
-### Obtain new SSL certificates
+### 1. Obtain new SSL certificates
 
 #### Prerequisites
 
