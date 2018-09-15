@@ -11,6 +11,23 @@ insert image
 
 "first-time" steps, e.g.
 
+- Assumes you already have a repo (with or without devops files) that you want to convert to this devops framework
+- If the website repo already has a circleci integration, better to start a new repo git clone website repo with new name
+- otherwise start adding devops files from this repo into the website repo
+- for case where website repo already has devops and so new repo has been created
+- after git clone, check builds ok locally and output is as expected
+- setup new repo in github
+- change git remote to point to new repo in github
+- remove any devops files
+- push up
+- add circleci integration
+- get ssl files and get values
+- set up in google cloud (create a project, and download service key)
+- add circleci env variables
+- copy over files from this repo into website repo remembering to update
+- values in deploy.cfg, static in config.yml
+- buid job in config.yml (build-website.sh)
+
 - point domain to IP
 - use static external IP instead of an ephemeral one
 - obtain SSL certificates
