@@ -7,6 +7,7 @@
 - `certbot` command line tool
 - A domain `<domain-name>`, e.g. `example.com`
 - Configuration access to DNS settings for `<domain-name>`
+- A Github repository linked to CircleCI
 
 #### Steps
 
