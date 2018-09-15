@@ -4,7 +4,7 @@
 
 - `certbot` command line tool
 - A domain `<domain-name>`, e.g. `example.com`
-- Configuration access to DNS settings for `<domain-name>`
+- Access to DNS settings for `<domain-name>`
 - A Github repository `<gh-repo>` linked to CircleCI
 
 ### A. Get (new) SSL files
