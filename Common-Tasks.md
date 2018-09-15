@@ -49,3 +49,8 @@ where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL priv
 - `cat fullchain.pem | base64 | tr -d '\n'`
 - Copy shell output
 - Go to `https://circleci.com/gh/<gh-username>/<gh-repo>/edit#env-vars`
+- Add variable with name `SSL_CERTIFICATE` and paste value
+- `cat privkey.pem | base64 | tr -d '\n'`
+- Copy shell output
+- Go to `https://circleci.com/gh/<gh-username>/<gh-repo>/edit#env-vars`
+- Add variable with name `SSL_PRIVATE_KEY` and paste value
