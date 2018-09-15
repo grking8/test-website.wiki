@@ -1,15 +1,13 @@
 ## Obtain / renew SSL certificate
 
-### A. Get (new) SSL files
-
-#### Prerequisites
+### Prerequisites
 
 - `certbot` command line tool
 - A domain `<domain-name>`, e.g. `example.com`
 - Configuration access to DNS settings for `<domain-name>`
 - A Github repository `<gh-repo>` linked to CircleCI
 
-#### Steps
+### A. Get (new) SSL files
 
 - `cd` into directory where the certificates are to be output
 - Set the directory for `certbot` output `export CERTBOT_DIR=<certbot-dir>`
