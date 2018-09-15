@@ -1,5 +1,3 @@
-Welcome to the test-website wiki!
-
 ## Motivation
 
 Provide a "template" / "infrastructure as code" for deploying static websites to Google Cloud Compute Engine using CircleCI for continuous integration
