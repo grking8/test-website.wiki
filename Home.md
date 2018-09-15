@@ -17,7 +17,6 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 
 ## Todo
 
-- refactor common parts into own repo as much as possible (given circleCI doesn't support multiple repos using same `config.yml`
 - make Gitlab version of this repo
 - make Kubernetes version of this repo (CircleCI and Gitlab)
 - use this repo in deployment of company website and personal homepage/blog
