@@ -16,9 +16,9 @@
 - You will be instructed to deploy a DNS text record
 ```
 Please deploy a DNS TXT record under the name
-_acme-challenge.guyrking.com with the following value:
+_acme-challenge.<domain-name> with the following value:
 
-CnM65tGFw3_k4sM1TmDxueaUHgsDQnkD9fD7OV4TW6E
+<value>
 
 Before continuing, verify the record is deployed.
 -------------------------------------------------------------------------------
