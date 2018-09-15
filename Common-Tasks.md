@@ -15,13 +15,13 @@
 - `certbot -d <domain-name> --manual --logs-dir $CERTBOT_DIR --config-dir $CERTBOT_DIR --work-dir $CERTBOT_DIR --preferred-challenges dns certonly`
 - You will be instructed to deploy a DNS text record
 ```
-    Please deploy a DNS TXT record under the name
-    _acme-challenge.guyrking.com with the following value:
+Please deploy a DNS TXT record under the name
+_acme-challenge.guyrking.com with the following value:
 
-    CnM65tGFw3_k4sM1TmDxueaUHgsDQnkD9fD7OV4TW6E
+CnM65tGFw3_k4sM1TmDxueaUHgsDQnkD9fD7OV4TW6E
 
-    Before continuing, verify the record is deployed.
-    -------------------------------------------------------------------------------
-    Press Enter to Continue
+Before continuing, verify the record is deployed.
+-------------------------------------------------------------------------------
+Press Enter to Continue
 ```
 
