@@ -27,8 +27,15 @@ insert image
 - copy over files from this repo into website repo remembering to update
 - values in deploy.cfg, static in config.yml
 - buid job in config.yml (build-website.sh)
-
-- point domain to IP
+- add ssh permission in circleci (same place as env vars) cat priv ssh key from local machine and paste with host equal to gitlab.com
+- push changes up
+- should build ok
+- should see instance created with external IP address in gcloud console
+- if you navigate to above IP, should see website after warning about https certificate not matching domain
 - use static external IP instead of an ephemeral one
+- check redirect and firewalls in gcp console!
+- point domain to IP
+
+
 - obtain SSL certificates
 - purchase domain
