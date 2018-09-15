@@ -30,3 +30,4 @@ Idea is that all subsequent steps in the deployment are the same and follow thos
 - bash linter?
 - add docs for Mac OS
 - test docs on Mac OS and Linux
+- complete this wiki
