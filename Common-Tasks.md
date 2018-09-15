@@ -1,6 +1,6 @@
 ## Obtain / renew SSL certificate
 
-### A. Obtain new SSL files
+### A. Get new SSL files
 
 #### Prerequisites
 
