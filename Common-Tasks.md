@@ -43,7 +43,7 @@ _acme-challenge.<domain-name>. 300 IN	TXT	<value>
 ```
 where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL private key file
 
-### B. Update SSL values in CircleCI
+### B. Set / update SSL values in CircleCI
 
 - `cd /path/to/certbot-dir/live/<domain-name>`
 - `cat fullchain.pem | base64 | tr -d '\n'`
