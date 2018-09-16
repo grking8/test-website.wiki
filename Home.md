@@ -7,6 +7,10 @@ Template repository for static websites with a build step, e.g. Jekyll, with the
 - HTTPS enabled (Let's Encrypt)
 - Minimal financial cost
 
+## Example usages
+
+- [Personal homepage](https://guyrking.com)
+
 
 Intended for static websites that involve a build step, e.g. Jekyll, scss
 
