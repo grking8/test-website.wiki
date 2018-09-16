@@ -28,8 +28,6 @@
 - [Obtain SSL files](https://github.com/family-guy/test-website/wiki/Common-Tasks#obtain--renew-ssl-certificate)
 - Set values in `deploy.cfg`
 - Add environment variables in CircleCI
-    - `SSL_PRIVATE_KEY`
-    - `SSL_CERTIFICATE`
     - `GCP_SERVICE_KEY`
     - `EXTERNAL_GITHOST_SSH_FINGERPRINT`
 - Add SSH permission in CircleCI (same place as adding environment variables)
@@ -37,9 +35,9 @@
 - Check jobs in CircleCI
 - Check VM instance created in GCP with correct firewalls (allow HTTP and HTTPS traffic)
 - Navigate to the VM instance's external IP address and check the content and HTTPS redirection (ignore warning about SSL certificate not matching)
-- In GCP convert VM instance external IP address from ephemeral to static
-- Point domain to VM instance's static external IP address
-- Navigate to `<domain-name>`, SSL certificate warning should be gone
+- In GCP convert VM instance's external IP address from ephemeral to static
+- Point `<domain-name>` to VM instance's static external IP address
+- Navigate to `<domain-name>` (SSL warning should be gone) and check site content and HTTPS redirection
 
 ## Subsequent runs
 
