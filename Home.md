@@ -1,6 +1,6 @@
 ## Motivation
 
-Template repository for static websites with a build step, e.g. Jekyll, with the following features
+Template repository for static websites with a build step, e.g. Jekyll, with the following features in mind
 
 - Repeatable, robust, and automated CD pipeline (CircleCI, Docker, GCP Compute Engine)
 - Generic as possible
