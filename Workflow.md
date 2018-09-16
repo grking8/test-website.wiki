@@ -6,4 +6,4 @@
 - Merge MR into master branch
 - Check master branch builds successfully in CI / CD pipeline
 - Check production website
-- Delete feature branch in Git host and locally
+- Delete feature branch locally and in Git host
