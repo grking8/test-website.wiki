@@ -12,6 +12,6 @@
 - Save container image in container registry (GCP Container Registry)
 - Create / update production VM instance (GCP Compute Engine) with container image in container registry
 
-## Initial deployment
+## Initial run
 
-## Subsequent deployments
+## Subsequent runs
