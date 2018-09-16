@@ -19,12 +19,10 @@ If there are `n` repositories using `test-website` as a template, each change to
 
 - make Gitlab version of this repo
 - make Kubernetes version of this repo (CircleCI and Gitlab)
-- use this repo in deployment of company website and personal homepage/blog
+- use this repo in deployment of company website
 - remove redundant github pages wikis
 - health checks
 - document github pages wiki creation
 - blog post on documentation (readme vs wiki vs readthedocs) and github pages wiki vs github repo wiki
 - bash linter?
-- add docs for Mac OS
 - test docs on Mac OS and Linux
-- complete this wiki
