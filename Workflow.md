@@ -1,9 +1,9 @@
-- Create feature branch
-- Push up feature branch
+- Create local feature branch
+- Push up local feature branch to Git host
 - Check feature branch builds successfully in CI pipeline
 - Create MR in Git host
-- Review MR
-- Merge MR into master branch
+- Review MR in Git host
+- Merge MR into master branch in Git host
 - Check master branch builds successfully in CI / CD pipeline
 - Check production website
 - Delete feature branch locally and in Git host
