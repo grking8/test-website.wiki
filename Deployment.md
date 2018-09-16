@@ -9,7 +9,7 @@
 - Output static files (HTML, CSS, JS) from source
 - Create web server configuration files (Nginx)
 - Create SSL files (Let's Encrypt)
-- Build container image from above files (Docker)
+- Build container image from files (Docker)
 - Save container image in container registry (GCP Container Registry)
 - Create / update production VM instance (GCP Compute Engine) with container image in container registry
 
