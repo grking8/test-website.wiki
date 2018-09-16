@@ -48,3 +48,5 @@
 - purchase domain
 
 ## Subsequent runs
+
+Merging to master branch deploys automatically to production
