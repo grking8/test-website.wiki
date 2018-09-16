@@ -1,13 +1,6 @@
-![](http://gdurl.com/iiVF)
-
 ## Overview
 
-insert image 
-
-- website content is in form of static files
-- files served by web server (nginx)
-- static files and web server are containerised (Docker)
-- Docker container's host is GCP instance (Compute Engine)
+![](http://gdurl.com/iiVF)
 
 ## Setup
 
