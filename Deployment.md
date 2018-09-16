@@ -3,7 +3,7 @@
 - Git host (Github) integrated with CI provider (CircleCI)
 - Changes in master branch in Git host automatically detected; changes trigger jobs in CI pipeline
 
-### Jobs in CI pipeline
+#### Jobs in CI pipeline
 
 - Build source code and output static files (HTML, CSS, JS) for deployment
 - Create web server (Nginx) configuration and SSL files
