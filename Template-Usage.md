@@ -9,7 +9,7 @@ There are, however, a few additional steps
     - `deploy-scripts/`
     - `deploy.cfg`
 - Update `STATIC_DIR` in `deploy.cfg`
-- Update as per `<new-repo>` build
+- Update as per `<new-repo>` build (command that outputs HTML, CSS, JS)
     - `deploy-scripts/build-website.sh`
     - `.circleci/config.yml`
         - `build['docker]['image']`
