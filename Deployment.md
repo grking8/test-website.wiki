@@ -6,7 +6,7 @@
 
 #### CI pipeline
 
-- Output static files (HTML, CSS, JS) from source code
+- Output static files (HTML, CSS, JS) from source
 - Create web server configuration files (Nginx)
 - Create SSL files (Let's Encrypt)
 - Build container image from above files (Docker)
