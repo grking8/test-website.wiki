@@ -19,6 +19,7 @@ insert image
 - setup new repo in github
 - change git remote to point to new repo in github
 - remove any devops files
+- ensure names of 404 and 403 files are 404.html and 403.html
 - push up
 - add circleci integration
 - get ssl files and get values
