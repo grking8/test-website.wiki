@@ -8,4 +8,6 @@
 - Merge MR into master branch in Git host
 - Check master branch builds successfully in CI / CD pipeline
 - Check production website
+- Checkout local master branch
+- Pull down latest code from Git host
 - Delete feature branch locally and in Git host
