@@ -41,4 +41,4 @@
 
 ## Subsequent runs
 
-Updates to master branch should deploy automatically to production
+Updates to master branch in Github should deploy automatically to production
