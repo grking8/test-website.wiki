@@ -11,6 +11,10 @@ Template repository for static websites with a build step, e.g. Jekyll, with the
 
 - [Personal homepage](https://guyrking.com)
 
+## Issues
+
+- If there are `n` repositories using `test-website` as a template, each change to a commonly used file in `test-website`, e.g. `.circleci/config.yml` needs to be repeated in each of the `n` repositories. [(CircleCI does not currently support shared configuration across multiple projects)](https://discuss.circleci.com/t/shared-configuration-across-multiple-projects/4451)
+
 ## Todo
 
 - make Gitlab version of this repo
