@@ -15,4 +15,4 @@ There are, however, a few additional steps
         - `build['docker]['image']`
         - `build['steps']['persist_to_workspace']` as per `STATIC_DIR` in `deploy.cfg`
         - environment variables in `build['steps']['run']['environment']`
-- If there is a custom 404 file, name it `404.html`
+- If there is a custom 404 page, name it `404.html`
