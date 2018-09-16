@@ -1,7 +1,8 @@
 ## Overview
 
 - Git host (Github) integrated with CI provider (CircleCI)
-- Changes in master branch in Git host automatically detected; changes trigger jobs in CI pipeline
+- Changes in master branch in Git host automatically detected
+- Changes trigger jobs in CI pipeline
 
 #### CI pipeline
 
