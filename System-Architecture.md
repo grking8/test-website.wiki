@@ -1,4 +1,4 @@
-![](http://ichef.bbci.co.uk/images/ic/384x216/p06lb18n.jpg)
+![](http://gdurl.com/JkfV)
 
 ## Overview
 
