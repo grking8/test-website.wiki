@@ -1,4 +1,4 @@
-Essentially, setting up a CD pipeline in `<new-repo>` using `test-website` as a template involves following the same steps for `test-website`.
+Essentially, setting up a CD pipeline in `<new-repo>` using `test-website` as a template involves following the same steps as for `test-website`.
 
 There are, however, a few additional steps
 
