@@ -1,4 +1,4 @@
-## Mac OS / Linux
+## macOS / Linux
 
 Assuming you have Python 3 installed as per `$(which python) --version`
 
