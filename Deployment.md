@@ -15,38 +15,32 @@
 
 ## Initial run
 
-"first-time" steps, e.g.
+### Prerequisites
 
-- Assumes you already have a repo (with or without devops files) that you want to convert to this devops framework
-- If the website repo already has a circleci integration, better to start a new repo git clone website repo with new name
-- otherwise start adding devops files from this repo into the website repo
-- for case where website repo already has devops and so new repo has been created
-- after git clone, check builds ok locally and output is as expected
-- setup new repo in github
-- change git remote to point to new repo in github
-- remove any devops files
-- ensure names of 404 and 403 files are 404.html and 403.html
-- push up
-- add circleci integration
-- get ssl files and get values
-- set up in google cloud (create a project, and download service key)
-- add circleci env variables
-- copy over files from this repo into website repo remembering to update
-- values in deploy.cfg, static in config.yml
-- buid job in config.yml (build-website.sh)
-- add ssh permission in circleci (same place as env vars) cat priv ssh key from local machine and paste with host equal to gitlab.com
-- push changes up
-- should build ok
-- should see instance created with external IP address in gcloud console
-- if you navigate to above IP, should see website after warning about https certificate not matching domain
-- use static external IP instead of an ephemeral one
-- check redirect and firewalls in gcp console!
-- point domain to IP
+- Local copy of this repository
+- A domain `<domain-name>`, e.g. `example.com`
+- Access to DNS settings for `<domain-name>`
+- An empty Github repository linked to CircleCI
+- GCP project and service key
 
+### Steps
 
-- obtain SSL certificates
-- purchase domain
+- [Obtain SSL files](https://github.com/family-guy/test-website/wiki/Common-Tasks#obtain--renew-ssl-certificate)
+- Set values in `deploy.cfg`
+- Add environment variables in CircleCI
+    - `SSL_PRIVATE_KEY`
+    - `SSL_CERTIFICATE`
+    - `GCP_SERVICE_KEY`
+    - `EXTERNAL_GITHOST_SSH_FINGERPRINT`
+- Add SSH permission in CircleCI (same place as adding environment variables)
+- Push local copy of the repository to Github
+- Check jobs in CircleCI
+- Check VM instance created in GCP with correct firewalls (allow HTTP and HTTPS traffic)
+- Navigate to the VM instance's external IP address and check the content and HTTPS redirection (ignore warning about SSL certificate not matching)
+- In GCP convert VM instance external IP address from ephemeral to static
+- Point domain to VM instance's static external IP address
+- Navigate to `<domain-name>`, SSL certificate warning should be gone
 
 ## Subsequent runs
 
-Merging to master branch deploys automatically to production
+Updates to master branch should deploy automatically to production
