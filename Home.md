@@ -1,6 +1,12 @@
 ## Motivation
 
-Provide a "template" / "infrastructure as code" for deploying HTTPS static websites to Google Cloud Compute Engine using CircleCI for continuous integration.
+Template repository for static websites with a build step, e.g. Jekyll, with the following features
+
+- Repeatable, robust, and automated CD pipeline (CircleCI, Docker, GCP Compute Engine)
+- Generic as possible
+- HTTPS enabled (Let's Encrypt)
+- Minimal financial cost
+
 
 Intended for static websites that involve a build step, e.g. Jekyll, scss
 
