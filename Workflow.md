@@ -1,3 +1,5 @@
+- Checkout local master branch
+- Pull down latest code from Git host
 - Create local feature branch
 - Push up local feature branch to Git host
 - Check feature branch builds successfully in CI pipeline
