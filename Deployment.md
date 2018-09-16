@@ -10,7 +10,7 @@
 - Create SSL files (Let's Encrypt)
 - Build container image (Docker)
 - Save container image in container registry (GCP Container Registry)
-- Create or update VM instance (GCP Compute Engine) with container image in container registry
+- Create / update production VM instance (GCP Compute Engine) with container image in container registry
 
 ## Initial deployment
 
