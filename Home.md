@@ -17,7 +17,6 @@ If there are `n` repositories using `test-website` as a template, each change to
 
 ## Todo
 
-- custom 403 page
 - make Gitlab version of this repo
 - make Kubernetes version of this repo (CircleCI and Gitlab)
 - use this repo in deployment of company website
