@@ -18,7 +18,6 @@ If there are `n` repositories using `test-website` as a template, each change to
 ## Todo
 
 - make Kubernetes version of this repo (CircleCI and Gitlab)
-- use this repo in deployment of company website
 - remove redundant github pages wikis
 - health checks
 - document github pages wiki creation
