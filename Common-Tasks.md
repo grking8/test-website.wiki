@@ -24,7 +24,7 @@ Press Enter to Continue
 ```
 - Go into the DNS configuration of your domain registrar and create a new record
     - Type: `TXT`
-    - Name: `_acme-challenge.<domain-name>`
+    - Name: `_acme-challenge`
     - Value: `<value>`
 - Verify the record has been added `dig -t txt _acme-challenge.<domain-name>` (in the answer section, look for something like below)
 ```
