@@ -43,7 +43,7 @@ where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL priv
 
 ### B. Set / update SSL values in CircleCI
 
-- `cd /path/to/certbot-dir/live/$CERTBOT_DIR`
+- `cd $CERTBOT_DIR`
 - `cat fullchain.pem | base64 | tr -d '\n'`
 - Copy shell output
 - Go to `https://circleci.com/gh/<gh-username>/<gh-repo>/edit#env-vars`
