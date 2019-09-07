@@ -32,7 +32,7 @@
 - GCP project and service key; if you don't have one:
     - [Create a Google Cloud service account](https://cloud.google.com/docs/authentication/getting-started) as per "Creating a service account" section
     - Encode the contents of the JSON file downloaded in the step above `cat path/to/json | base64 | tr -d "\n"`
-- 
+- A CircleCI API token (to set environment variables as per `env-vars.json`)
 
 
 ### Steps
@@ -40,7 +40,13 @@
 - [Download SSL files onto local machine](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#obtain-lets-encrypt-ssl-files-on-local-machine)
 - [Update SSL environment variables in CI](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#set-update-ssl-values-in-gitlab)
 - Update values in `env-vars.json`
-- Add environment variable `GCP_SERVICE_KEY` in CircleCI
+- Set the following environment values in CircleCI web UI:
+    - `BOOTSTRAP_REPO`
+    - `BOOTSTRAP_REPO_DOMAIN`
+    - `BOOTSTRAP_REPO_URL`
+    - `CIRCLECI_API_TOKEN`
+    - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
+    - `GCP_SERVICE_KEY`
 - Push local copy of the repository to GitHub
 - Check jobs in CircleCI
 - Check VM instance created in GCP with correct firewalls (allow HTTP and HTTPS traffic)
@@ -54,3 +60,11 @@
 
 - Updates to master branch in Github should deploy automatically to production
 - SSL certificates should auto-renew before expiry
+
+
+
+
+
+Persist to workspace does not support env vars interpolation so need to hardcode values - https://stackoverflow.com/questions/52258589/use-environment-variable-directly-in-circleci-steps
+
+https://circleci.com/gh/grking8/test-website/edit#checkout and click authorise with github - https://support.circleci.com/hc/en-us/articles/360018860473-How-to-push-a-commit-back-to-the-same-repository-as-part-of-the-CircleCI-job
