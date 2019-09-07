@@ -4,7 +4,7 @@ Template repository for static websites with a build step, e.g. Jekyll, with the
 
 - Repeatable, robust, automated CI / CD pipeline (CircleCI, Docker, GCP Container Registry, GCP Compute Engine)
 - Generic as possible
-- HTTPS (Let's Encrypt) with auto-renewal of certificates
+- HTTPS (Let's Encrypt) with auto-renewal of certificates via CI / CD pipeline
 - Zero $
 - Lean codebase (makes heavy use of external "bootstrap" repository)
 
