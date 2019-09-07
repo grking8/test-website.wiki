@@ -1,13 +1,13 @@
-## Obtain / renew SSL certificate
+## Obtain Let's Encrypt SSL files on local machine
 
 ### Prerequisites
 
 - `certbot` command line tool
 - A domain `<domain-name>`, e.g. `example.com`
 - Access to DNS settings for `<domain-name>`
-- A Github repository `<gh-repo>` linked to CircleCI
+- A GitHub repository `<gh-repo>`
 
-### A. Get (new) SSL files
+### Get new SSL files
 
 - Set the directory path for `certbot` output `export CERTBOT_DIR=<certbot-dir>`
 - `certbot -d <domain-name> --manual --logs-dir $CERTBOT_DIR --config-dir $CERTBOT_DIR --work-dir $CERTBOT_DIR --preferred-challenges dns certonly`
@@ -41,7 +41,9 @@ _acme-challenge.<domain-name>. 300 IN	TXT	<value>
 ```
 where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL private key file
 
-### B. Set / update SSL values in CircleCI
+## Set / update SSL values in CircleCI
+
+Assuming you have completed [these steps](#obtain-lets-encrypt-ssl-files-on-local-machine):
 
 - `cd $CERTBOT_DIR/live/<domain-name>`
 - `cat fullchain.pem | base64 | tr -d '\n'`
@@ -54,3 +56,5 @@ where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL priv
 - Go to `https://circleci.com/gh/<gh-username>/<gh-repo>/edit#env-vars`
 - If variable `SSL_PRIVATE_KEY` exists, delete it
 - Add variable `SSL_PRIVATE_KEY` and paste value
+
+
