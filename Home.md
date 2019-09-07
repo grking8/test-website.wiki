@@ -10,7 +10,7 @@ Template repository for static websites with a build step, e.g. Jekyll, with the
 
 ## Example usages
 
-- [Company website](https://guyrking.com)
+- [Personal homepage](https://guyrking.com)
 
 ## Issues
 
