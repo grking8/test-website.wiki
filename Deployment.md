@@ -47,6 +47,10 @@
     - `CIRCLECI_API_TOKEN`
     - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
     - `GCP_SERVICE_KEY`
+- Set `paths` in `persist_to_workspace` in `build` job in `config.yml`:
+    - `$STATIC_DIR`
+    - `bootstrap/${BOOTSTRAP_REPO}`
+as [CircleCI does not support environment variable interpolation in `persist_to_workspace`](https://stackoverflow.com/questions/52258589/use-environment-variable-directly-in-circleci-steps)
 - Push local copy of the repository to GitHub
 - Check jobs in CircleCI
 - Check VM instance created in GCP with correct firewalls (allow HTTP and HTTPS traffic)
@@ -65,6 +69,6 @@
 
 
 
-Persist to workspace does not support env vars interpolation so need to hardcode values - https://stackoverflow.com/questions/52258589/use-environment-variable-directly-in-circleci-steps
+
 
 https://circleci.com/gh/grking8/test-website/edit#checkout and click authorise with github - https://support.circleci.com/hc/en-us/articles/360018860473-How-to-push-a-commit-back-to-the-same-repository-as-part-of-the-CircleCI-job
