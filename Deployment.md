@@ -40,7 +40,7 @@
 - [Download SSL files onto local machine](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#obtain-lets-encrypt-ssl-files-on-local-machine)
 - [Update SSL environment variables in CI](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#set-update-ssl-values-in-gitlab)
 - Update values in `env-vars.json`
-- Set the following environment values in CircleCI web UI:
+- Set the following environment variables in CircleCI web UI:
     - `BOOTSTRAP_REPO`
     - `BOOTSTRAP_REPO_DOMAIN`
     - `BOOTSTRAP_REPO_URL`
