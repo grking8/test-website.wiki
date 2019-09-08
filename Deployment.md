@@ -51,6 +51,7 @@
     - `$STATIC_DIR`
     - `bootstrap/${BOOTSTRAP_REPO}`
 as [CircleCI does not support environment variable interpolation in `persist_to_workspace`](https://stackoverflow.com/questions/52258589/use-environment-variable-directly-in-circleci-steps)
+- [Enable CircleCI job to commit and push](https://support.circleci.com/hc/en-us/articles/360018860473-How-to-push-a-commit-back-to-the-same-repository-as-part-of-the-CircleCI-job) to `test-website` by going to `https://circleci.com/gh/grking8/test-website/edit#checkout` and clicking "Authorise with GitHub"
 - Push local copy of the repository to GitHub
 - Check jobs in CircleCI
 - Check VM instance created in GCP with correct firewalls (allow HTTP and HTTPS traffic)
@@ -64,11 +65,3 @@ as [CircleCI does not support environment variable interpolation in `persist_to_
 
 - Updates to master branch in Github should deploy automatically to production
 - SSL certificates should auto-renew before expiry
-
-
-
-
-
-
-
-https://circleci.com/gh/grking8/test-website/edit#checkout and click authorise with github - https://support.circleci.com/hc/en-us/articles/360018860473-How-to-push-a-commit-back-to-the-same-repository-as-part-of-the-CircleCI-job
