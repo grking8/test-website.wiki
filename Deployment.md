@@ -17,7 +17,7 @@
 ### Automated SSL renewal
 
 - Optional "update SSL environment variables" stage only runs if pipeline is kicked off via CI schedule
-- Works basically the same as [Obtain SSL files](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#obtain-renew-ssl-certificate) except uses HTTP-01 rather than DNS-01 challenge
+- Works basically the same as [Download SSL files onto local machine](https://github.com/grking8/test-website/wiki/Common-Tasks#obtain-lets-encrypt-ssl-files-on-local-machine) except uses HTTP-01 rather than DNS-01 challenge
 - SSL environment variables in CI updated via CI provider API
     
 
@@ -37,8 +37,8 @@
 
 ### Steps
 
-- [Download SSL files onto local machine](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#obtain-lets-encrypt-ssl-files-on-local-machine)
-- [Update SSL environment variables in CI](https://gitlab.com/zorncapital-experiments/test-website/wikis/common-tasks#set-update-ssl-values-in-gitlab)
+- [Download SSL files onto local machine](https://github.com/grking8/test-website/wiki/Common-Tasks#obtain-lets-encrypt-ssl-files-on-local-machine)
+- [Update SSL environment variables in CI](https://github.com/grking8/test-website/wiki/Common-Tasks#set--update-ssl-values-in-circleci)
 - Update values in `env-vars.json`
 - Set the following environment variables in CircleCI web UI:
     - `BOOTSTRAP_REPO`
