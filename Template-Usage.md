@@ -1,4 +1,6 @@
-To use `test-website` as a template repository, copy from `test website` the following files into the target repository:
+To use `test-website` as a template repository, remove any existing deployment files in the target repository.
+
+Then copy from `test-website` the following files into the target repository:
 
 - `.circleci/config.yml`
 - `deploy-scripts/bootstrap.sh`
