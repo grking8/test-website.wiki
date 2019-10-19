@@ -5,7 +5,6 @@
 - `certbot` command line tool
 - A domain `<domain-name>`, e.g. `example.com`
 - Access to DNS settings for `<domain-name>`
-- A GitHub repository `<gh-repo>`
 
 ### Get new SSL files
 
@@ -43,7 +42,7 @@ where `fullchain.pem` is the SSL certificate file and `privkey.pem` the SSL priv
 
 ## Set / update SSL values in CircleCI
 
-Assuming you have completed [these steps](#obtain-lets-encrypt-ssl-files-on-local-machine):
+Assuming you have completed [these steps](#obtain-lets-encrypt-ssl-files-on-local-machine) and have a GitHub repository `<gh-repo>`:
 
 - `cd $CERTBOT_DIR/live/<domain-name>`
 - `cat fullchain.pem | base64 | tr -d '\n'`
