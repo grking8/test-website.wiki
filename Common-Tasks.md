@@ -3,8 +3,7 @@
 ### Prerequisites
 
 - `certbot` command line tool
-- A domain `<domain-name>`, e.g. `example.com`
-- Access to DNS settings for `<domain-name>`
+- Access to DNS settings for a domain `<domain-name>`, e.g. `example.com`
 
 ### Steps
 
