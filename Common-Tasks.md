@@ -6,7 +6,7 @@
 - A domain `<domain-name>`, e.g. `example.com`
 - Access to DNS settings for `<domain-name>`
 
-### Get new SSL files
+### Steps
 
 - Set the directory path for `certbot` output `export CERTBOT_DIR=<certbot-dir>`
 - `certbot -d <domain-name> --manual --logs-dir $CERTBOT_DIR --config-dir $CERTBOT_DIR --work-dir $CERTBOT_DIR --preferred-challenges dns certonly`
