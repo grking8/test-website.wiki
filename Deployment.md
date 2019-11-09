@@ -39,15 +39,15 @@
 
 - [Download SSL files onto local machine](https://github.com/grking8/test-website/wiki/Common-Tasks#obtain-lets-encrypt-ssl-files-on-local-machine)
 - [Update SSL environment variables in CI](https://github.com/grking8/test-website/wiki/Common-Tasks#set--update-ssl-values-in-circleci)
-- Update values in `env-vars.json`
-- Set the following environment variables in CircleCI web UI:
+- Configure deployment by setting values in `deployment.yml`
+- Set environment variables in CircleCI web UI:
     - `BOOTSTRAP_REPO`
     - `BOOTSTRAP_REPO_DOMAIN`
     - `BOOTSTRAP_REPO_URL`
     - `CIRCLECI_API_TOKEN`
     - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
     - `GCP_SERVICE_KEY`
-- Set `paths` in `persist_to_workspace` in `pre-build` and `build` jobs in `config.yml`:
+- Set `paths` in `persist_to_workspace` in `build` jobs in `.circleci/config.yml`:
     - `$STATIC_DIR` for `build`
     - `bootstrap/${BOOTSTRAP_REPO}` for `pre-build`
 
