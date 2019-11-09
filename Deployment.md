@@ -41,12 +41,14 @@
 - [Update SSL environment variables in CI](https://github.com/grking8/test-website/wiki/Common-Tasks#set--update-ssl-values-in-circleci)
 - Configure deployment by setting values in `deployment.yml`
 - Set environment variables in CircleCI web UI:
-    - `BOOTSTRAP_REPO`
-    - `BOOTSTRAP_REPO_DOMAIN`
-    - `BOOTSTRAP_REPO_URL`
-    - `CIRCLECI_API_TOKEN`
-    - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
-    - `GCP_SERVICE_KEY`
+    - To bootstrap the repository:
+        - `BOOTSTRAP_REPO`
+        - `BOOTSTRAP_REPO_DOMAIN`
+        - `BOOTSTRAP_REPO_URL`
+    - To protect sensitive information
+        - `CIRCLECI_API_TOKEN`
+        - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
+        - `GCP_SERVICE_KEY`
 - Set `paths` in `persist_to_workspace` in jobs in `.circleci/config.yml`:
     - `bootstrap/${BOOTSTRAP_REPO}` for `bootstrap` job
     - `$STATIC_DIR` for `build` job
