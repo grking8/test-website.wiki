@@ -47,9 +47,9 @@
     - `CIRCLECI_API_TOKEN`
     - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
     - `GCP_SERVICE_KEY`
-- Set `paths` in `persist_to_workspace` in `build` jobs in `.circleci/config.yml`:
-    - `$STATIC_DIR` for `build`
-    - `bootstrap/${BOOTSTRAP_REPO}` for `pre-build`
+- Set `paths` in `persist_to_workspace` in jobs in `.circleci/config.yml`:
+    - `bootstrap/${BOOTSTRAP_REPO}` for `bootstrap` job
+    - `$STATIC_DIR` for `build` job
 
 as [CircleCI does not support environment variable interpolation in `persist_to_workspace`](https://stackoverflow.com/questions/52258589/use-environment-variable-directly-in-circleci-steps)
 - [Enable CircleCI job to commit and push](https://support.circleci.com/hc/en-us/articles/360018860473-How-to-push-a-commit-back-to-the-same-repository-as-part-of-the-CircleCI-job) to `test-website` by going to `https://circleci.com/gh/grking8/test-website/edit#checkout` and clicking "Authorize with GitHub" then "Add user key"
