@@ -64,5 +64,5 @@ as [CircleCI does not support environment variable interpolation in `persist_to_
 
 ## Subsequent runs
 
-- Updates to master branch in Github should deploy automatically to production
+- Updates to master branch in GitHub should deploy automatically to production
 - SSL certificates should auto-renew before expiry
