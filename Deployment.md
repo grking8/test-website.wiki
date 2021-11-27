@@ -79,11 +79,15 @@
 - Trigger pipeline via commit and push after making below changes to `.circleci/config.yml`:
     - Set `INITIAL_RUN` to `"true"`
     - Set `GCP_RESOURCE_SERVICE_ACCOUNT_EMAIL` equal to the service account email of `temp`
+    - Approve the `hold-create-resources` job in CircleCI
 - Delete `temp` service account
 - Check `<domain>` and `www.<domain>` are up (without scheme, with scheme equal to http, and with scheme equal to https)
 
 ## Subsequent runs
 
+- Ensure in `.circleci/config.yml` that:
+  - `INITIAL_RUN` equals `"false"`
+  - `GCP_RESOURCE_SERVICE_ACCOUNT_EMAIL` equals `"${GCP_RESOURCE_SERVICE_ACCOUNT}@${GCP_PROJECT_ID}.iam.gserviceaccount.com"`
 - Updates to master branch in GitHub should deploy automatically to production
 - SSL certificates should auto-renew before expiry
 
