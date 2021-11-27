@@ -1,70 +1,108 @@
+## Prerequisites
+
+- Ownership of a `<domain>`, e.g. `abc.com`
+- GitHub account
+- GCP account
+
 ## Overview
 
 - Git host (GitHub) integrated with CI provider (CircleCI)
 - Changes in master branch in Git host trigger jobs in CI pipeline
-- Automated SSL renewal
-
-### CI pipeline
-
-- Output static files (HTML, CSS, JS) from source
-- Update SSL environment variables in CI (optional - see below)
-- Create web server configuration files (Nginx)
-- Create SSL files from SSL environment variables in CI (Let's Encrypt)
-- Build container image from files (Docker)
-- Save container image in container registry (GCP Container Registry)
-- Create / update production VM instance (GCP Compute Engine) with container image in container registry
-
-### Automated SSL renewal
-
-- Optional "update SSL environment variables" stage only runs if pipeline is kicked off via CI schedule
-- Works basically the same as [Download SSL files onto local machine](https://github.com/grking8/test-website/wiki/Common-Tasks#obtain-lets-encrypt-ssl-files-on-local-machine) except uses HTTP-01 rather than DNS-01 challenge
-- SSL environment variables in CI updated via CI provider API
-    
+- Infrastructure as code (GCP Deployment Manager)
+- All requests go to `https://www.<domain>`
 
 ## Initial run
 
-### Prerequisites
+### Transfer the nameserver from your existing DNS registrar to Cloudflare
 
-- Local copy of this repository
-- A domain `<domain-name>`, e.g. `example.com`
-- Access to DNS settings for `<domain-name>`
-- An empty GitHub repository
-- GCP project and service key; if you don't have one:
-    - [Create a Google Cloud service account](https://cloud.google.com/docs/authentication/getting-started) as per "Creating a service account" section
-    - Encode the contents of the JSON file downloaded in the step above `cat path/to/json | base64 | tr -d "\n"`
-- A CircleCI API token (to set environment variables as per `env-vars.json`)
+- Create a Cloudflare account and login
+- Add a site `<domain>` -> Select the free plan -> Import the DNS settings ->
+  Click "Continue"
+- Follow the steps to change your nameservers, i.e. in the domain registrar
+  console, remove the current namerservers and replace them with the Cloudflare
+  nameservers
+- Wait for the change to propagate, e.g. wait for all checks to turn green on a
+  [DNS checker](https://dnschecker.org/)
+- Click "Check nameservers" in Cloudflare
+- Refresh the browser. If the transfer is complete, you will see "Great news!
+  Cloudflare is now protecting your site" or similar
 
+### Perform DNS verification so Google knows you are the domain owner
 
-### Steps
+- Login to Google Search Console using your GCP credentials
+- Click add property and enter `<domain>`
+- In Cloudflare -> DNS, add a TXT record for `<domain>` using the value given
+  in the previous step (if there is already a TXT record for `<domain>`,
+  update the existing record's value)
+- Wait for the change to propagate
+- Click verify in Google Seach Console, should get an "Ownership verified"
+  confirmation
 
-- [Download SSL files onto local machine](https://github.com/grking8/test-website/wiki/Common-Tasks#obtain-lets-encrypt-ssl-files-on-local-machine)
-- [Update SSL environment variables in CI](https://github.com/grking8/test-website/wiki/Common-Tasks#set--update-ssl-values-in-circleci)
-- Configure deployment by setting values in `deployment.yml`
-- Set environment variables in CircleCI web UI:
-    - To bootstrap the repository:
-        - `BOOTSTRAP_REPO`
-        - `BOOTSTRAP_REPO_DOMAIN`
-        - `BOOTSTRAP_REPO_URL`
-    - To protect sensitive information
-        - `CIRCLECI_API_TOKEN`
-        - `EXTERNAL_GITHOST_SSH_FINGERPRINT` (if required by the Git host provider of the "bootstrap" repository)
-        - `GCP_SERVICE_KEY`
-- Set `paths` in `persist_to_workspace` in jobs in `.circleci/config.yml`:
-    - `bootstrap/${BOOTSTRAP_REPO}` for `bootstrap` job
-    - `$STATIC_DIR` for `build` job
+### Point CNAME records to Google Cloud Storage
 
-as [CircleCI does not support environment variable interpolation in `persist_to_workspace`](https://stackoverflow.com/questions/52258589/use-environment-variable-directly-in-circleci-steps)
-- [Enable CircleCI job to commit and push](https://support.circleci.com/hc/en-us/articles/360018860473-How-to-push-a-commit-back-to-the-same-repository-as-part-of-the-CircleCI-job) to `test-website` by going to `https://circleci.com/gh/grking8/test-website/edit#checkout` and clicking "Authorize with GitHub" then "Add user key"
-- Push local copy of the repository to GitHub
-- Check jobs in CircleCI
-- Check VM instance created in GCP with correct firewalls (allow HTTP and HTTPS traffic)
-- Navigate to the VM instance's external IP address and check the content and HTTPS redirection (ignore warning about SSL certificate not matching)
-- In GCP convert VM instance's external IP address from ephemeral to static
-- Point `<domain-name>` to VM instance's static external IP address
-- Navigate to `<domain-name>` (SSL warning should be gone) and check site content and HTTPS redirection
-- Setup schedule in CI pipeline via cron schedule in `config.yml` for automated SSL renewal, e.g. once a month
+- In Cloudflare -> DNS, create two CNAME records (again if they are already
+  there, update them):
+  - Name `www` and content `c.storage.googleapis.com`
+  - Name `<domain>` and content `c.storage.googleapis.com`
+  - If there is an A record pointing to `<domain>`, delete it
+- Wait for the `www` change to propagate (whilst waiting, continue the steps below)
+- Alternatively, instead of using an online DNS checker (which does not seem reliable), can go to the `www.<domain>` and `<domain>` in a browser - a `The specified bucket does not exist` error means it has propagated
+
+### Complete Cloudflare configuration
+
+- Under SSL/TLS, select Flexible (seems to be the default)
+- For www HTTP to www HTTPS, go to "Rules" and create a page rule:
+    - For "If the URL matches" URL, enter `www.<my-domain>/*`
+    - For "Then the settings are", enter `Always use HTTPS`
+- For root domain HTTP to www HTTPS and root domain HTTPS to www HTTPS, go to "Rules" and create a page rule:
+    - For "If the URL matches" URL, enter `<my-domain>/*`
+    - For "Then the settings are", enter `Forwarding URL` with "Destination URL" `https://www.<my-domain>/$1` and "Status code" `301 - Permanent Redirect`
+
+### GCP
+
+- Enable Cloud Resource Manager API
+- Enable Cloud Deployment Manager V2 API
+- Enable IAM Service Account Credentials API
+- Enable Identity and Access Management (IAM) API
+- Add the [Google APIs service account](https://cloud.google.com/deployment-manager/docs/access-control#access_control_for) to the list of verified domain owners in `https://www.google.com/webmasters/verification/details?hl=en&domain=<domain>` (this service account exists by default, and is of the form `[PROJECT_NUMBER]@cloudservices.gserviceaccount.com`)
+- Add the roles below to the principal `[PROJECT_NUMBER]@cloudservices.gserviceaccount.com` in IAM:
+    - `Role Administrator`
+    - `Security Admin`
+- Create a service account `test-website-ci-identity` with role `Service Account Token Creator`
+- Create a JSON key for the above service account and `cat path/to/json | base64 | tr -d "\n"`
+- Copy the output from previous command to CircleCI variable `GCP_IDENTITY_SERVICE_ACCOUNT_KEY`
+- Create a service account `temp` with role `owner` and permission allowing service account `test-website-ci-identity` access
+- In `.circleci/.config.yml`, set:
+    - `GCP_PROJECT_ID`
+    - `DOMAIN`
+    - `GCP_REGION`
+- Trigger pipeline via commit and push:
+    - Set `INITIAL_RUN` to `"true"`
+    - Set `GCP_RESOURCE_SERVICE_ACCOUNT_EMAIL` equal to the service account email of `temp`
+- Delete `temp` service account
+- Check `<domain>` and `www.<domain>` are up (without scheme, with scheme equal to http, and with scheme equal to https)
 
 ## Subsequent runs
 
 - Updates to master branch in GitHub should deploy automatically to production
 - SSL certificates should auto-renew before expiry
+
+## Cleanup
+
+- Remove files from bucket
+- Delete all related resources in Deployment Manager
+- Remove CircleCI environment variable `GCP_IDENTITY_SERVICE_ACCOUNT_KEY`
+- Delete service account `test-website-ci-identity`
+- Disable Cloud Resource Manager API
+- Disable Cloud Deployment Manager V2 API
+- Disable IAM Service Account Credentials API
+- Disable Identity and Access Management (IAM) API
+- Remove roles from the default API service account:
+    - `Role Administrator`
+    - `Security Admin`
+- Remove `<domain>` from Cloudflare
+- Remove `<domain>` property from Google Search Console:
+    - Select property `<domain>`
+    - Settings (on left sidebar) -> Remove Property
+- Unverify the Google APIs service account at `https://www.google.com/webmasters/verification/details?hl=en&domain=<domain>`
+- Transfer nameserver back to original registrar
