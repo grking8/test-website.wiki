@@ -1,7 +1,7 @@
 ## Prerequisites
 
 - Ownership of a `<domain>`, e.g. `abc.com`
-- GitHub account
+- GitHub + CircleCI account
 - GCP account
 
 ## Overview
@@ -71,6 +71,7 @@
 - Create a service account `test-website-ci-identity` with role `Service Account Token Creator`
 - Create a JSON key for the above service account and `cat path/to/json | base64 | tr -d "\n"`
 - Copy the output from previous command to CircleCI variable `GCP_IDENTITY_SERVICE_ACCOUNT_KEY`
+- In CircleCI -> Project Settings -> Advanced -> Dynamic Config, enable "use of setup workflows"
 - Create a service account `temp` with role `owner` and permission allowing service account `test-website-ci-identity` access
 - In `.circleci/.config.yml`, set:
     - `GCP_PROJECT_ID`
@@ -97,6 +98,7 @@
 - Remove files from bucket
 - Delete all related resources in Deployment Manager
 - Remove CircleCI environment variable `GCP_IDENTITY_SERVICE_ACCOUNT_KEY`
+- In CircleCI -> Project Settings -> Advanced -> Dynamic Config, disable "use of setup workflows"
 - Delete service account `test-website-ci-identity`
 - Disable Cloud Resource Manager API
 - Disable Cloud Deployment Manager V2 API
