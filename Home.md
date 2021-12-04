@@ -9,4 +9,4 @@ Generic template repository for static websites with a build step, e.g. Jekyll:
 
 ## Example usages
 
-- https://github.com/grking8/homepage
+https://github.com/grking8/homepage
