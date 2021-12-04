@@ -76,6 +76,7 @@
     - `GCP_PROJECT_ID`
     - `DOMAIN`
     - `GCP_REGION`
+    - `STATIC_DIR`
 - Trigger pipeline via commit and push after making below changes to `.circleci/config.yml`:
     - Set `INITIAL_RUN` to `"true"`
     - Set `GCP_RESOURCE_SERVICE_ACCOUNT_EMAIL` equal to the service account email of `temp`
