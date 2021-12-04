@@ -9,4 +9,4 @@ Generic template repository for static websites with a build step, e.g. Jekyll:
 
 ## Example usages
 
-- TODO: [Personal homepage](https://guyrking.com)
+- https://github.com/grking8/homepage
